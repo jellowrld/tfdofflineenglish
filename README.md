@@ -1,91 +1,142 @@
-<h1 align="center">TFD Offline</h1>
+# TFD Offline — English Edition
 
-<p align="center">The First Descendant · Game preservation and offline play</p>
-<p align="center"><strong>English localization</strong></p>
-<p align="center"><a href="https://github.com/Auth3r/TFD-offline/releases">Download</a> · <a href="#getting-started">Getting started</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="#community">Community</a></p>
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4)
+![Language](https://img.shields.io/badge/language-English-blue)
+![Upstream](https://img.shields.io/badge/upstream-v0.5.1-orange)
+![Status](https://img.shields.io/badge/status-Source%20preview-yellow)
 
----
+An unofficial English localization of [TFD Offline](https://github.com/Auth3r/TFD-offline), a community game-preservation project for **The First Descendant**.
 
-TFD Offline continues maintenance, fixes, and version adaptation based on the original code, with the aim of preserving The First Descendant and its offline experience. It provides a Windows desktop launcher, a local Python backend, and a standalone updater.
+This edition translates the Windows launcher, advanced dialogs, local backend messages, utilities, and documentation from Simplified Chinese into English while retaining the original project structure and compatibility identifiers.
 
-**Original source code author: 呵**
+> **Development preview:** This repository contains localized source code, not a verified English binary release. Rebuild the included programs on Windows before use. Full Windows runtime and gameplay testing remain pending.
 
-**Project maintainer: 狗屁王**
+## Features
 
-**Project contributors: 星\*空, ~**
+- English desktop launcher with the existing dark-themed interface.
+- Game launch controls, environment configuration, and preflight checks.
+- Save management, legacy save imports, and independent save copies.
+- English advanced dialogs, settings, runtime logs, and error messages.
+- Local Python backend and translated editor and diagnostic strings.
+- English updater and publisher interfaces.
+- PowerShell build and verification script.
+- English technical documentation and changelog summary.
 
-The original source code was shared by 呵 in a QQ group without a public project link. We retain the original author's credit and list subsequent maintenance and contributions separately. See [NOTICE.md](NOTICE.md).
+Multiplayer remains disabled in the upstream baseline. This edition does not introduce new gameplay features or translate the game client itself. Existing English name lookup is preferred where available; missing external catalogs may affect item names.
 
-> **Shared for free. Unauthorized commercial resale, paid distribution, and paid bundling are prohibited.** If you paid a third party for a version our team distributes for free, please request a refund from the seller. Public source code and free distribution do not grant a new open-source or third-party redistribution license.
+## Compatibility
 
-## Downloads and versions
-
-Upstream reviewed programs are available from **[GitHub Releases](https://github.com/Auth3r/TFD-offline/releases)**. This local English source edition is not an upstream signed release. Rebuild the English programs using `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build-English.ps1` and supply the matching runtime resources before launching. See [LOCALIZATION.md](LOCALIZATION.md).
-
-| Item | Current version |
+| Component | Requirement / baseline |
 | --- | --- |
-| Stable release | **0.5.1** · Build **20261203.8** |
-| Target client | **1.4.10.773919** · Steam Build **26892955** |
-| System | Windows x64 · .NET Framework 4.8 |
-| Python | CPython 3.14.2 x64; dependencies in [requirements-runtime.txt](requirements-runtime.txt) |
+| Operating system | Windows x64 |
+| Desktop framework | .NET Framework 4.8 or newer, with MSBuild and C# compiler |
+| Python runtime | CPython 3.14.2 x64 |
+| Upstream version | 0.5.1 |
+| Upstream build | 20261203.8 |
+| Target game client | 1.4.10.773919 |
+| Steam build | 26892955 |
+| Interface language | English |
 
-See [member-components.json](member-components.json) for the client fingerprint. Supply your own matching game files; game assets and personal saves are not distributed in the source repository.
+The matching game files and external runtime assets are not included. See [external-assets.json](backend/external-assets.json) and [requirements-runtime.txt](requirements-runtime.txt) for runtime requirements.
 
-## Features and progress
+## Installation and building
 
-| Area | Current scope |
+1. Download this repository using **Code → Download ZIP**, or obtain a copy of the localized source.
+2. Extract the entire project to a local folder.
+3. Open PowerShell in the extracted project directory.
+4. Run the build script:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build-English.ps1
+```
+
+The script builds the launcher, updater, and publisher, records assembly information and SHA-256 hashes, and updates the local component manifest.
+
+| Program | Output |
 | --- | --- |
-| Desktop launcher | Start Game, Save Management, Version Updates, Logs, Settings, and About |
-| Saves | Independent test copies, single-file legacy imports, and nickname-compatible loading, with original saves preserved |
-| Shop and cosmetics | Ongoing purchase, outfit, dye, and product navigation fixes; recovery feedback has been received for product navigation and vehicle customization frames in 0.5.1 |
-| Maps and gameplay | Ongoing fixes for waypoints, missions, Wall Crasher, Void Vessel, and Erosion; see the [changelog](CHANGELOG.md) for specific playtest coverage |
-| Program updates | Signed updates from GitHub Releases, separate stable and test channels, and program rollback |
-| Multiplayer | Modules remain disabled |
+| Desktop launcher | `app/bin/GPW.Client.exe` |
+| Updater | `updater/TFD.Updater.exe` |
+| Publisher | `publisher/bin/TFD.Publish.exe` |
 
-Development is ongoing. Fix records, automated checks, and actual gameplay verification are recorded separately; complete gameplay coverage is not guaranteed. GM tools are outside this project's scope.
+The executables originally included in the source archive are not the rebuilt English executables.
 
-<a id="getting-started"></a>
 ## Getting started
 
-1. Get the program from [Releases](https://github.com/Auth3r/TFD-offline/releases), read its release notes, and prepare the matching game and runtime environment.
-2. Open the launcher and select your game executable and save directory in Settings.
-3. Run Preflight Check, resolve any missing configuration, resources, or dependencies, then start the game. Character creation and selection use the game's native flow.
-4. Use Version Updates to check for, download, and install signed updates for your selected channel.
+After building successfully, open the launcher:
 
-The launcher opens without configuration so you can view settings and select saves. Missing required configuration or resources prevents game launch. Updates can be downloaded while the game or the current backend is running, but installation must wait until they exit; the updater does not close the game. Updates preserve personal configuration, saves, and client caches. Program rollback does not roll back saves.
+```powershell
+Start-Process .\app\bin\GPW.Client.exe
+```
 
-### Legacy save imports
+In the launcher, configure your matching game installation and save directory, supply the required runtime resources, and run the preflight check. Resolve missing dependencies before starting a session. Back up existing saves before importing or changing environments.
 
-Select your own **`characters.sqlite3`** in Save Management, review the in-game name, level, and progress, then confirm. No old account directory, account database, or password is required. The program creates a new local launcher account for the imported copy while preserving the game UID, nickname, creation time, and progress; it does not claim to restore old credentials.
+Legacy save imports support selecting an existing `characters.sqlite3` file and creating an independent copy. The original save is retained; program rollback does not roll back save data.
 
-Imports use an independent, consistent SQLite copy. The source remains untouched, and existing progress is archived first. New imported copies use v3 receipts, while existing v1/v2 imports remain readable. Older programs may not read v3, and program rollback does not roll back your data. See [TEAM.md](TEAM.md) for details.
+## Testing
 
-## Source and documentation
+Build and run the desktop self-test, screenshot check, and updater test fixtures:
 
-This is the clean source mainline for the current Python backend, WinForms launcher, updater, and publishing tools. It does not include the old private repository's Git history.
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build-English.ps1 -Verify
+```
 
-| Document | Contents |
+With the required Python runtime and dependencies available, include the Python regression tests:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build-English.ps1 -Verify -PythonTests
+```
+
+Build and verification reports are written under `app/bin/temp/English-verification-*`.
+
+### Localization verification status
+
+| Check | Result |
 | --- | --- |
-| [Member guide](TEAM.md) | Environment preparation, saves, and development maintenance |
-| [Changelog](CHANGELOG.md) | Version fixes, feedback, and unverified areas |
-| [Component manifest](member-components.json) | Program versions, client identity, and checksums |
-| [External asset manifest](backend/external-assets.json) | Runtime resources excluded from source and supplied through reviewed full Releases |
-| [Publisher guide](publisher/README.md) | Signed release workflow and input requirements |
-| [Attribution and distribution notice](NOTICE.md) | Original author, contributors, free distribution, and third-party license boundaries |
+| Repository integrity | Passed — 397 registered files |
+| Python syntax | Passed — 231 files |
+| JavaScript syntax | Passed — 60 files |
+| Remaining Chinese source text | 18 retained lines for attribution, compatibility paths, and test fixtures |
+| Full Python regression suite | Incomplete — timeout and platform-specific errors |
+| Windows compilation | Pending |
+| Windows UI and live runtime | Pending |
 
-Source does not include Python, content databases, large assets, personal configuration, accounts, saves, logs, or caches. Prepare missing runtime resources according to the manifest; do not substitute personal databases or the maintainer's saves. Use `config/python-backend.example.xml` for development configuration and preserve existing local settings.
+See [LOCALIZATION.md](LOCALIZATION.md) for the full verification record. Static checks do not establish successful Windows compilation or runtime compatibility.
 
-Development checks use `python -B -X utf8 tools/check-repository.py` and `python -B -X utf8 -m unittest discover -s tests`. Read [TEAM.md](TEAM.md) and [AGENTS.md](AGENTS.md) before building the launcher, updater, or publisher, and follow the member file policy and commit checks. Retain original third-party licenses and attribution.
+## Project structure
 
-The local English source edition includes English technical documentation. See [LOCALIZATION.md](LOCALIZATION.md) for the scope, build instructions, and verification limits.
+```text
+app/                  Windows desktop launcher
+adapter/              Python desktop adapter
+backend/              Local backend and external asset manifest
+config/               Example configuration
+updater/              Standalone updater
+publisher/            Release publishing tools
+updates/              Shared release identity and update code
+tests/                Regression tests
+tools/                Repository validation utilities
+Build-English.ps1     Windows build and verification script
+LOCALIZATION.md       Localization and verification record
+CHANGELOG.md          English changelog summary
+NOTICE.md             Attribution and distribution notice
+```
 
-<a id="community"></a>
-## Community and feedback
+## Updates
 
-**Discord: planned; no invite is available yet.** A real invite link will be published in the README once the server is ready.
+The English edition is independently modified source and is not an upstream signed release. Upstream updates may overwrite English changes or reject modified components. Review the release notes and preserve your local configuration and save backups before updating.
 
-Project updates and further information: [狗屁王 on Bilibili](https://space.bilibili.com/56553122). Report problems through this repository's [Issues](https://github.com/Auth3r/TFD-offline/issues) in Simplified Chinese or English.
+## Contributing and reporting issues
 
-Include your version, reproduction steps, expected and actual results, and only the necessary log excerpts with personal information removed. Do not publicly upload account databases, complete saves, login credentials, or private logs.
+Translation corrections, layout improvements, and reproducible build or runtime fixes are welcome. When reporting an issue, include the project build, Windows version, reproduction steps, expected behavior, and relevant sanitized logs or screenshots. Do not publish private saves, account databases, credentials, or signing keys.
 
-This is an unofficial community project with no affiliation to the game's official team. See [NOTICE.md](NOTICE.md) for source, attribution, and distribution boundaries.
+Additional documentation: [Member guide](TEAM.md) · [Changelog](CHANGELOG.md) · [Localization](LOCALIZATION.md) · [Original historical changelog](CHANGELOG.upstream.zh.md)
+
+## Credits and distribution
+
+- Original source author: 呵
+- Upstream maintainer: 狗屁王
+- Upstream contributors: 星*空, ~
+- Upstream repository: [Auth3r/TFD-offline](https://github.com/Auth3r/TFD-offline)
+
+The upstream project is distributed free of charge. Its original notice prohibits unauthorized commercial resale, paid distribution, and paid bundling. Public source availability does not itself grant a new open-source license or permission to redistribute third-party materials. Preserve original notices, credits, and applicable licenses; confirm redistribution permission before publishing a modified copy.
+
+This is an unofficial community project and is not affiliated with or endorsed by the official game developers. Game assets are not included. See [NOTICE.md](NOTICE.md) for details.
