@@ -1,0 +1,108 @@
+{
+  "schema": "tfd.member-components.v2",
+  "status": "ready",
+  "platform": "Windows x64",
+  "framework": ".NET Framework 4.8",
+  "release": {
+    "Version": "0.5.1",
+    "Build": "20261203.8",
+    "AssemblyVersion": "0.5.1.8",
+    "FileVersion": "0.5.1.8",
+    "UpdaterVersion": "0.3.0.0",
+    "Channel": "stable",
+    "ClientRevision": "1.4.10.773919",
+    "SteamBuild": "26892955",
+    "ClientSha256": "59784c80eb90f47e13e72469a293d2fc9ff3d3e5c309e1896c838060f62ac896"
+  },
+  "desktop": {
+    "path": "app/bin/GPW.Client.exe",
+    "bytes": 278016,
+    "sha256": "bcd0180d12d8c1f9ef6280db1e32f5a88c31f4897ceee0cff40c248299ba10c0",
+    "managedTargetFramework": ".NETFramework,Version=v4.8"
+  },
+  "updater": {
+    "path": "updater/TFD.Updater.exe",
+    "bytes": 83968,
+    "sha256": "86513cbc6c93c972e0dcb4dbaed2c0072155ac01362af1330d4ec1c7004b11f4",
+    "managedTargetFramework": ".NETFramework,Version=v4.8"
+  },
+  "backend": {
+    "sourceIdentity": "1054df9538e764a731a30dd7977b49dc6b04ce29f4c658020aca3969b3107d4b",
+    "sourceManifest": "backend/source-manifest.json",
+    "sourceRosterCount": 301,
+    "gitCodeAndContractCount": 280,
+    "externalAssetCount": 21,
+    "externalAssetManifest": "backend/external-assets.json",
+    "nativeScope": "773919-local-matching-loot-fieldboss-shop-wallmode-activities-vessel-erosion-difficulty-relogin-missions-inventory-fortress-offline-extras",
+    "enabledNativeModules": 30,
+    "textSignatureCount": 287,
+    "catalogSourceSha256": "a601a30da965e1b0e7826ba52b957173f47ab41bb29273611cbc4c4ca95ce316",
+    "nativeLoadOrder": [
+      "tools/launcher_exception_observer.js",
+      "tools/launcher_event_router.js",
+      "tools/launcher_bridge.js",
+      "tools/launcher_name_display_bridge.js",
+      "tools/launcher_title_creation_bridge.js",
+      "tools/launcher_progress_bridge.js",
+      "tools/launcher_selection_bridge.js",
+      "tools/launcher_inventory_bridge.js",
+      "tools/launcher_wheel_bridge.js",
+      "tools/launcher_boundary_bridge.js",
+      "tools/launcher_mission_bridge.js",
+      "tools/launcher_outpost_marker_bridge.js",
+      "tools/launcher_fortress_bridge.js",
+      "tools/launcher_fortress_core_bridge.js",
+      "tools/launcher_field_boss_bridge.js",
+      "tools/launcher_wallcrasher_mode_bridge.js",
+      "tools/launcher_field_loot_bridge.js",
+      "tools/launcher_gameplay_observer.js",
+      "tools/launcher_instance_bridge.js",
+      "tools/launcher_instance_query_bridge.js",
+      "tools/launcher_session_bridge.js",
+      "tools/launcher_period_rewards_bridge.js",
+      "tools/launcher_difficulty_bridge.js",
+      "tools/launcher_monet_bridge.js",
+      "tools/launcher_luna_bridge.js",
+      "tools/launcher_weapon_paint_bridge.js",
+      "tools/launcher_void_vessel_bridge.js",
+      "tools/launcher_shop_bridge.js",
+      "tools/launcher_rotation_shop_bridge.js",
+      "tools/launcher_world_observer.js"
+    ]
+  },
+  "legacyImporter": {
+    "path": "legacy_import.py",
+    "bytes": 14548,
+    "sha256": "afbe9d5a2b457a9de887b70a1b9feac9f1e20f2f1f549479f3fb8f89c8c3c650"
+  },
+  "offlineEntry": {
+    "path": "offline_entry.py",
+    "bytes": 15609,
+    "sha256": "642c4e0ba0bbbaf805339705c0d6a7e54f000851eb08f46c7679cdb97263b37b"
+  },
+  "testProfileCopy": {
+    "path": "test_profile_copy.py",
+    "bytes": 8318,
+    "sha256": "510e73f9f7fd3cd147fc77a4d3ceaa518bada919f504258e4d253533fecfd5fd"
+  },
+  "sourceBuildIdentity": "61eabfb7aa908fd02d7680b894e6b7f30f2e540a55fcac991288b7b98a08189d",
+  "python": {
+    "version": "3.14.2",
+    "architecture": "x64",
+    "distribution": "external reviewed runtime; never Git"
+  },
+  "dependencies": {
+    "frida": "16.7.19",
+    "Pillow": "12.3.0",
+    "cryptography": "50.0.2"
+  },
+  "updates": {
+    "repository": "Auth3r/TFD-offline",
+    "indexAsset": "update-index.json",
+    "packageAsset": "program-update.zip",
+    "source": "GitHub Releases",
+    "privateKeyIncluded": false
+  },
+  "personalDataIncluded": false,
+  "localBuildStatus": "Upstream binaries retained; English source not compiled on Windows"
+}

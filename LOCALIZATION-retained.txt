@@ -1,0 +1,18 @@
+tests/test_native_three_chains.py:201: self.assertEqual(1, change(3507, LoadoutIndex=1, Language='zh-CN', Name='备用框'))
+tests/test_native_three_chains.py:228: self.assertEqual('备用框', groups[1]['Native08'])
+tests/test_portability.py:22: fixture = Path(folder); member = fixture / "中文 空格"; binary = member / "app/bin"; binary.mkdir(parents=True)
+tests/test_nickname_binding.py:55: for name in ('ChangedName', '再次改名'):
+tests/test_selected_legacy_import.py:94: db.execute("UPDATE accounts SET name='只改昵称 !'");db.commit()
+tests/test_selected_legacy_import.py:123: base=Path(folder);source=base/'只有一个档';source.mkdir()
+tests/test_selected_legacy_import.py:131: INSERT INTO accounts VALUES(17,'昵称 !','original-created');
+tests/test_selected_legacy_import.py:140: self.assertEqual(('昵称 !',1,37,98765),
+publisher/PublisherFixture.cs:103: using(var stream=zip.CreateEntry(root+"发行清单.json").Open())stream.Write(manifest,0,manifest.Length);
+publisher/Program.cs:510: ZipArchiveEntry manifest;if(!members.TryGetValue("发行清单.json",out manifest)||manifest.Length>8*1024*1024)throw new InvalidDataException("Base release ZIP is missing its release manifest.");
+publisher/Program.cs:521: if(members.Keys.Any(x=>x!="发行清单.json"&&!declared.ContainsKey(x)))throw new InvalidDataException("Base release ZIP contains unregistered files.");
+updates/tests/UpdateFixture.cs:219: string root = Fresh("中文 空格 本地", signer); var personal = Personal(root); var old = Old(root); var package = MakePackage(root, signer);
+app/src/ProductInfo.cs:14: public const string OriginalAuthor = "呵";
+app/src/ProductInfo.cs:15: public const string LauncherDeveloper = "狗屁王";
+app/src/ProductInfo.cs:16: public const string Maintainer = "狗屁王";
+app/src/ProductInfo.cs:17: public const string Contributors = "星*空、~";
+app/src/LaunchOptions.cs:83: if (options == null) throw new InvalidDataException("Invalid launch configuration; correct core/facade/启动配置.ini and restart the launcher.");
+app/src/Environment.cs:92: public static string LaunchConfiguration { get { return Path.Combine(Path.GetDirectoryName(Facade), "启动配置.ini"); } }
